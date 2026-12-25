@@ -1,0 +1,19 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "98JVFLQWZG.com.simoneserracassano.minigolf"
+        ],
+        "components": [
+          {
+            "/": "/amico"
+          },
+          {
+            "/": "/amico/*"
+          }
+        ]
+      }
+    ]
+  }
+}

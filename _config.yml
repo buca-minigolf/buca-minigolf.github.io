@@ -1,0 +1,2 @@
+# GitHub lascia fuori le cartelle che iniziano con un punto: questa serve all'iPhone per riconoscere il link.
+include: [".well-known"]

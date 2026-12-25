@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Giochiamo a Buca!</title>
+<meta name="description" content="Tocca il link e siete amici.">
+<meta property="og:title" content="Giochiamo a Buca!">
+<meta property="og:description" content="Tocca il link e siete amici.">
+<meta name="theme-color" content="#b4e36b">
+<style>@font-face{font-family:Buca;font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAAAXMAAoAAAAAO6wAAAWBAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAgWwK6lDfWQE2AiQDgXYLfgAEIAVjB4QMGwM1EBwF7laQbVl2fcyH28Hz/2vpfQOh3Q3iBHA2AKAKGJjy5MwvAEh02aKukFUAoKJa1yoG9QsgQMeGscL48alVe7/pff3CEZKkPELjyVLHuagISahoBMzvmQuzt2ThkkTImJU+oSlPYSxGvHVka/jz3azMpFwqHrySrSmE0RuvSvBs/r/PfYmYxiGJYWOhOdAkDT4ScPw3L+lNcH8jzuPhJOO8CWTKc3K5lixeAnU4LJKUUqmRbj0GWc5+DnGROzzlBbO84jXv+cQP/msNOCpVa9Kjj2HTHMAOT4Z331U2SdAf9TfQd/QF0Ef1Ab1Tb9ebtNKeXqwX6jl6DAGgCoAWAG00a7VBk2btompxqaGeDq06VWuRRz4AAwAcATsVMocg6w0AkAAAFFNCNsXkkUUBxaQrZ9Ip6zlTSO7l+WKySVfO5FMmz2UHz6Qp53LI6zno+fo8IEwqFjYJWCTL52wy1G0pJMxlW844CpStmRT/S8bSPLhGQgiS/CQplCSyxSqyguMV2L5E7EcwYSAyji4XUksJRXsrS0KnpZJVMRVEtC1KVgg+tlCi1Ah9jg/anoxjMzGCH0MsHj7hGQlZ82wWDKHsIt0WHRaqoBoTWRErwSQBFOVlDf2PvIZ//DmP5oia6O33kFdzrPYabhUv672h91lUh70CyMYZLejzCW/NDDU5z08lI1y8mj64RW0WGVgiAmyOj2LcQajpTHvS7tbAN9qzeSqWTJWUKLpAYEVGUZ8XLcER/mNG5ItJK5Z0e9+yAX6k8T2viI93j041gqnY82ycbjxX9swck9CuzMAKItzeWmAzF+oMCn9rSnQ8Yh9SBIexELDEd37UhEqoTEJDCsMCLSMRVo6gyNbiLrq54PZMM6NX+dsmHfqhk345VBfZ9XNdpVLT55mQqEy8i/zQYEopBXLiZ6BbeILGpmw6AgTS8gY8j5T8hzGbk+Bj3bJP+itMxvY2XDrEU2qJ62EVTW2/aJkKVH4hZYiKayXXfS1F17uCzLkzSgw0rpkLqSGWzMgx1zmkXv4WPHNdiLsu2l+XpFRboNiL5kq7zKgNl+PEikoBlK19rfDVaG0zzrV0nO3GXunUMDO6bK1r6vaDKe4eAlElxH4rGmZ4HdEgFQA56klvww1aE20jGqN1q4dSzTMTHb/S+el5MuyK6liWgFxXh8eeR8uQWr+LqJkQMkLc+vTAUzPPYwGiKcIBgQE7cLVBBW+xBECfY1MhzK2t/LLbC/YCP7shX0G6g//Wi59eQ/iTUDJUwsyPquUeN58y7PJqCQJP4on9Sk0cNhEV5OaPfzYqv+nfN8XM1Pqr5/qqe4jkcVATRNeOS9pRyfATbAiW8RxMOTkQO0pqzzjJQbOLSUDgcYlwwlFP6M7wq2Y7cilvaeMkIMFAdxt4GGaiqr+QncszHbmCLznVxrE+/b77tw99rJ/zyWesJOT6PuF/I5p5Qb7KyRezq9ek9P1OMM13AG/HT51Atxs3zKPPMzEAEPhTYmcHKOMGAmb6PbJQbyC/5Ns0nREEp4zMR18v0cOoIDLSEe/kpdiOGBgevMNqwCPyLQACDHCSMgAGmssWHQR7OQGQwHfGk4CJWImEVFKwPN8gmZKRvcH0bN+i/sX9mYywl4BpRtjOFhRLWMt6j7TlLnZhoPkfDIAYYooltsRJvCRI4qQhCUtksqRIqqRJumRIpmRJtuRIruRJvhRIoRRJsZSIs1TKlkuFVK6S6jVSK3XiSnS9NGyUps1btm7bvmPnrt179u6T/gP23iZS7gUgUBgcgUShMVgcXvM3GIEBCBQGRyBRTW8QAgMQKAyOQDa1AXR4pOavx9uAnWsH3Nwo+AgYsqn5mKi5dtDNQo5tk4wudDejG65lths=) format("woff2")}@font-face{font-family:Buca;font-weight:400;src:url(data:font/woff2;base64,d09GMgABAAAAAAV4AAoAAAAAKGwAAAUrAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAgWAKxCy5HwE2AiQDgXILfAAEIAVjB4QEG7EhEVWanym0SuDmkNYRRZS5Jun6TGxQxUsdQm0Q38TdWYQP6vmxNvvl7J0YIpJJeKOrNkK7kki0pM0TjUaTJp7O3EaXoji/Z1WciKHZBOH5/3F1Z3y6Q6biTKLaeK2siNQ2KeufvmldmaD0CiAA+v3f0wB/W+BS2XPH/CmWeQ/GzRs47f//2v/yvfubhvjXrwKEZhKjnq8SGqYh3TmzZ+YaJiGySCxCwRueIpFmq1M6JbyIdl5LayC/q05MacAqk0XTvNKe9y3iXYeOiQTc3h4z81hAt3/dcX0K/OtxQkL3nKNPVXFGrY8pcA+MUgIZellRNyRtny2OuOSGex545IkX3vngXwToNsDLWJJw9Aid11s9/yjXX6D+IE9yDfUbOZOarMuCzMmkDKQlZSlKRtJoGAXGAYBR7kOEIxJIkGRCWIQTMPXiGrg3sEvILdAWUgIjCQLOJE+l8YSeD0mRo0KGIgXylChi/oH+S6vkKFMeNaUpa08ZzpQoUyUcLmCjOUrkZlIhLi5RoUJ29r9UwT0oylj05nZa7bZ1NIZdqVxsx0SgzJzbaJndkHBuF5srpJif3S4jHOmVCKQsttpj+2LMhLZnoR3VzZwxTfW0G1RAaNcRIyHFS1JgDWO75HYFI2jBUlCKo4IVSquseGLMsjsCyphErlLI0mJXr+9+QpiewQu5algRmameVDZYTJgTZ+3yLrt6MVkj60roFrvDO3aJ0ZrFGAMul+3WK5DLqJ7Z/MWiohPcEy4KyxaAyOKoqGLU6CakqqDCCCNUE1NMcEe6gjs7k9/dOlSlIMUyciVMhQiyZjQZvVwU3x3uSuaqNrxKgRwLKuayPakxiF6c2eA5i++g/IlSPjXpRbOJJ6h9opLZdb/z/BS1gt2igrzZV7hWKCTwlcqJPNLqcGhSN7MFg5Xh0BnM2zxEk8exqhU3UCR/WMUJ0XeSPBwV9YkH2UN4C4X3Mrhi6cHt4mFcGL7r7b+wStTX5Yt63VH9+6Wdssz+Tpc7O4c3/fC+Vm+JPeO8XYaOne/lhgDJipJUmUIosXH5A48riBdpDxVa3M2wpP5tXbbmnRpYinhOylQd8YvbeJOJnpAyxr1ZIURajAX1hEhSmCD8JF5Qj5AWKz6djbkutlJ68O1emDmRtpCQ4yby1jRSZ9PqsvBN7uQo8eRxEOtnpe9PQHZi/1dlBWHddWifebqwQZUlSmFBFeuWSyfsTpd+mWlafwdlk+bakmbhN2ZpVjm748uWsBkg9gPRrP7QVL81FdRXKQm8QkalJ56JsOnLZfRdIqO2kuS6rtxUSjdmjwZjul14GqN7Q+Jd5HbQjnou9arej7eaQi94sEGi6liLU9jlY45Tl6pV3j//p5+u+z2mJbl7v/PqLnpZXv915UbDivB84mblfZdXL311CvJt1vkXgOf64V7rJfrSbQMeRz301+7ncKfAob7Q4KYnxx+qY+C6Jd5z3CpoHPQFA271IMjMGqDVxBa+QAsihn7+KRcLAA7cmcAEDeFMCtD8VyVJ4VFII4oUel7syNM1vzr41ycm5/436B1JsWpAT50JJs1RZWR8xMxEl27t4qc/BXLyCopKKKmU0srIlFVOeRVUVEllVVRVgxrVpGa1qFVtaleHOtWl7j11atquHxSneVm3PQ8MDg2PjI6NT0yeRYvFVWYC3+Jsw4wDCIFEY7A4+ytcAJ0BAILAECgMjkDa7xUEgSFQGByBRKExWJz9XgUgCAyBwuAIpK1eXpyd3gEE0k7v0nQCAAA=) format("woff2")}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;background:#b4e36b;color:#0f3a2c;font:400 19px/1.5 Buca,ui-monospace,Menlo,monospace;display:flex;flex-direction:column;align-items:center;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom))}
+main{width:100%;max-width:390px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;text-align:center}h1{font-size:30px;line-height:1.25;margin:0}p{margin:0}
+.balls{display:flex;justify-content:center;gap:6px;height:92px}.balls i{width:84px;height:84px;border-radius:50%;background:#fff;box-shadow:inset -8px -8px 0 #a9dcc4,10px 14px 0 #0f3a2c33}.balls i+i{background:#ffb81f;box-shadow:inset -8px -8px 0 #d99a10,10px 14px 0 #0f3a2c33;animation:arriva .6s cubic-bezier(.3,1.4,.5,1) .2s backwards}
+@keyframes arriva{from{transform:translateX(60vw)}}@media(prefers-reduced-motion:reduce){.balls i+i{animation:none}}
+a.key{display:block;padding:22px 16px;font-weight:700;font-size:22px;text-decoration:none;color:#0f3a2c;background:#fff;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);box-shadow:inset 0 -8px 0 #a9dcc4}a.key.hot{background:#f2492e;color:#fff;box-shadow:inset 0 -8px 0 #a8311f}a.key:active{transform:translateY(3px)}a.key:focus-visible{outline:4px solid #0f3a2c;outline-offset:-8px}
+footer{padding-top:28px;font-size:16px}footer a,.testo a{color:inherit}[hidden]{display:none!important}
+.testo{text-align:left;justify-content:flex-start;max-width:640px;font-family:-apple-system,system-ui,sans-serif;font-size:17px}.testo h1,.testo h2{font-family:Buca,ui-monospace,monospace}.testo h2{font-size:20px;margin:14px 0 0}</style>
+</head>
+<body>
+<main>
+<div class="balls" aria-hidden="true"><i></i><i></i></div>
+<h1 data-en="Someone wants to play Buca! with you">Qualcuno vuole giocare a Buca! con te</h1>
+<p class="spiega" data-en="Open the game and you are friends at once. If you do not have it yet, get it first and then open this link again.">Apri il gioco e siete subito amici. Se non ce l'hai ancora, prima scaricalo e poi riapri questo link.</p>
+<a class="key hot apri" hidden data-en="OPEN BUCA!">APRI BUCA!</a>
+<a class="key scarica" hidden data-en="GET BUCA!">SCARICA BUCA!</a>
+</main>
+<footer><a href="/privacy/">Privacy</a></footer>
+<script>
+// Dove si scarica Buca!: l'indirizzo dell'App Store, o quello pubblico di TestFlight. Finché è vuoto il tasto non si vede.
+const DOWNLOAD = "";
+const en = !(navigator.language || "it").startsWith("it"), $ = s => document.querySelector(s);
+if (en) { document.documentElement.lang = "en"; document.querySelectorAll("[data-en]").forEach(e => e.textContent = e.dataset.en) }
+if (DOWNLOAD) document.querySelectorAll(".scarica").forEach(e => { e.href = DOWNLOAD; e.hidden = false });
+// La chiave è dopo il #: il browser la tiene per sé e non la manda a nessun server.
+const key = location.hash.slice(1).toUpperCase(), open = $(".apri");
+if (open && /^[2-9A-HJKMNP-TV-Z]{16}$/.test(key)) { open.href = "buca://amico#" + key; open.hidden = false } else if (open) { $("h1").textContent = en ? "This link is incomplete" : "A questo link manca un pezzo"; $(".spiega").textContent = en ? "Ask your friend for another one." : "Fattene mandare un altro." }
+</script>
+</body>
+</html>
