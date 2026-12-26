@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Buca! I dati delle buche</title>
+<meta name="theme-color" content="#f6d9ae">
+<style>
+@font-face{font-family:Buca;font-weight:700;src:url(buca-bold.woff2) format("woff2")}@font-face{font-family:Buca;font-weight:400;src:url(buca-thin.woff2) format("woff2")}
+:root{color-scheme:light;--bed:#f6d9ae;--groove:#e3c69c;--ink:#0f3a2c;--soft:#4b6459;--rule:#e4e8e2;--card:#fff;--edge:#a9dcc4;--hard:#d6403a;--easy:#2a78d6;--mid:#efefef;--one:#2a78d6;--pixel:Buca,ui-monospace,Menlo,monospace;--text:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bed);color:var(--ink);font:400 15px/1.45 var(--text);padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.page{max-width:1080px;margin:0 auto;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--pixel);font-weight:700;margin:0;line-height:1.2;text-wrap:balance}h1{font-size:32px}h2{font-size:20px}h3{font-size:17px}p{margin:0;max-width:65ch}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.card{background:var(--card);clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);padding:20px;display:grid;gap:14px;align-content:start;min-width:0}
+.soft{color:var(--soft)}.num{font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit}a{color:inherit}
+.key{font-family:var(--pixel);font-weight:700;font-size:17px;border:0;background:var(--ink);color:#fff;padding:12px 18px;min-height:44px;cursor:pointer;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}.key:active{transform:translateY(2px)}.key.light{background:var(--groove);color:var(--ink)}
+.link{border:0;background:none;text-decoration:underline;padding:4px 0;cursor:pointer}
+.choice{display:flex;background:var(--groove);padding:4px;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
+.choice button{border:0;background:none;font-family:var(--pixel);font-weight:700;padding:8px 14px;min-height:36px;cursor:pointer}.choice button[aria-pressed=true]{background:#fff}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.key:focus-visible,.choice button:focus-visible{outline-offset:-6px}.key:focus-visible{outline-color:#fff}
+ol{margin:0;padding-left:22px;display:grid;gap:6px}code{background:#f3f1ea;padding:1px 5px}
+.token{display:flex;flex-wrap:wrap;gap:10px}.token input{flex:1 1 260px;min-width:0;border:2px solid var(--ink);padding:9px 12px;min-height:44px;background:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.tile{gap:2px;padding:16px 18px}.tile b{font:700 26px/1.3 var(--pixel);white-space:nowrap}.tile span:last-child{font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+.worlds{display:grid;gap:2px}.w{display:grid;grid-template-columns:132px 1fr 92px;gap:12px;align-items:center;border:0;background:none;text-align:left;padding:6px 8px;margin:0 -8px;cursor:pointer;min-height:36px}.w:hover,.w[aria-pressed=true]{background:#f3f7f3}.w[aria-pressed=true]{font-weight:600}.w .num{text-align:right;white-space:nowrap}
+.bar{position:relative;height:14px}.bar::before{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:1px;background:#9aa8a0}.bar i{position:absolute;top:0;bottom:0}.bar .h{left:50%;background:var(--hard);border-radius:0 4px 4px 0}.bar .e{right:50%;background:var(--easy);border-radius:4px 0 0 4px}
+.filters{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end}.filters label{display:grid;gap:4px;font-size:13px}.filters select{border:2px solid var(--groove);background:#fff;padding:7px 10px;min-height:40px;max-width:100%}.filters .check{display:flex;gap:8px;align-items:center;min-height:40px;font-size:15px}.check input{width:18px;height:18px;accent-color:var(--ink)}
+.scroll{overflow-x:auto;margin:0 -20px;padding:0 20px}table{border-collapse:collapse;width:100%;min-width:760px}th{font-weight:600;font-size:13px;text-align:left;color:var(--soft);padding:6px 10px 6px 0;vertical-align:bottom}td{padding:9px 10px 9px 0;border-top:1px solid var(--rule);vertical-align:middle}th.r,td.r{text-align:right}th:last-child,td:last-child{padding-right:0}td:nth-child(4),th:nth-child(4),td:nth-child(7),th:nth-child(7){padding-right:28px}
+tbody tr.hole{cursor:pointer}tbody tr.hole:hover td{background:#f3f7f3}.name{border:0;background:none;padding:0;text-align:left;cursor:pointer;font-weight:600}.name small{display:block;font-weight:400;color:var(--soft);font-size:13px}td .bar{width:120px;height:10px}
+.tag{display:inline-block;white-space:nowrap;font-size:13px;background:#f3f1ea;padding:2px 8px;margin:1px 4px 1px 0}
+.more td{padding:8px 0 24px;border:0}.detail>div{display:grid;gap:10px;align-content:start}.detail .xs{margin-top:-6px}.detail{position:sticky;left:0;max-width:calc(100vw - 72px);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 32px}.hist{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:1px solid #9aa8a0}.hist div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;position:relative;text-align:center;font-size:12px}.hist i{background:var(--one);border-radius:4px 4px 0 0;display:block;min-height:0}.hist .out i{background:#8a958f}
+.xs{display:flex;gap:2px;font-size:12px;color:var(--soft);margin-top:4px}.xs span{flex:1;text-align:center}.xs .par{color:var(--ink);font-weight:700}
+.rows{display:grid;gap:6px;font-size:14px}.rows div{display:grid;grid-template-columns:96px 1fr 28px;gap:10px;align-items:center}.rows i{display:block;height:10px;background:var(--one);border-radius:0 4px 4px 0}.rows span:last-child{text-align:right}
+#tip{position:fixed;z-index:5;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:6px 10px;max-width:260px;left:0;top:0}
+.banner{background:var(--ink);color:#fff;padding:10px 16px}
+@media(max-width:560px){.tile{padding:14px}.tile b{font-size:21px}h1{font-size:26px}.w{grid-template-columns:100px 1fr 88px;gap:8px}}
+</style>
+</head>
+<body>
+<div class="page">
+<header><h1>I dati delle buche</h1><div class="choice" id="env" role="group" aria-label="Quali dati"><button data-env="development">Prove da Xcode</button><button data-env="production">Giocatori veri</button></div></header>
+<p class="banner" id="demo" hidden>Dati di esempio, inventati: servono solo a vedere com'è la pagina.</p>
+<section class="card" id="setup" hidden>
+<h2>Collega questo browser a iCloud</h2>
+<p>Si fa una volta per ogni browser. La chiave da sola non dà accesso ai dati: serve anche il tuo account Apple, con il ruolo Author.</p>
+<ol><li>Apri <a href="https://icloud.developer.apple.com/" target="_blank" rel="noopener">CloudKit Console</a>, entra in CloudKit Database e scegli il contenitore di Buca!.</li><li>In alto scegli <b id="where"></b>.</li><li>A sinistra, in Settings, apri Tokens &amp; Keys e premi New API Token.</li><li>Dai un nome, per esempio "Dashboard". Sign in Callback lascialo com'è. In Allowed Origins scegli "Only the following domain(s)" e scrivi <code id="origin"></code>. Poi Save Changes.</li><li>Copia la chiave e incollala qui.</li></ol>
+<form class="token" id="form"><input id="key" autocomplete="off" spellcheck="false" aria-label="Chiave API" placeholder="Chiave API"><button class="key">Collega</button></form>
+<p><button class="link" id="show">Prima guarda la pagina con dati di esempio</button></p>
+</section>
+<section class="card" id="state" hidden><h2 id="word"></h2><p id="why"></p><div id="apple-sign-in-button"></div><p><button class="key light" id="again" hidden>Riprova</button></p></section>
+<div id="data" hidden style="display:grid;gap:20px">
+<div class="tiles" id="tiles"></div>
+<section class="card"><h2>Mondo per mondo</h2><p class="soft">Quanti tiri in più o in meno del par servono al primo tentativo. Tocca un mondo per vedere solo le sue buche.</p><div class="legend"><span><i style="background:var(--easy)"></i>Meno del par</span><span><i style="background:var(--hard)"></i>Più del par</span></div><div class="worlds" id="worlds"></div></section>
+<section class="card"><h2>Buca per buca</h2>
+<div class="filters"><label>In cima<select id="sort"><option value="hard">Le più dure</option><option value="easy">Le più facili</option><option value="left">Quelle mai finite da qualcuno</option><option value="unloved">Le meno amate</option><option value="loved">Le più amate</option><option value="many">Le più giocate</option></select></label><label>Mondo<select id="world"></select></label><label>Giocate da almeno<select id="least"><option value="1">1 persona</option><option value="3">3 persone</option><option value="10">10 persone</option><option value="30">30 persone</option></select></label><label class="check"><input type="checkbox" id="old">Anche com'erano prima delle modifiche</label></div>
+<p class="soft" id="count"></p>
+<div class="scroll"><table><thead><tr><th>Buca</th><th class="r">Persone</th><th class="r">Par</th><th class="r">Primo tentativo</th><th>Rispetto al par</th><th class="r">Mai finita</th><th class="r">Gradimento</th><th>Segnali</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="soft">Segnali, da 5 persone in su. "Dura": in media almeno 2 tiri sopra il par. "Facile": almeno mezzo tiro sotto. "La mollano": 1 su 5 non l'ha mai finita. "Piace poco": gradimento sotto il 40%, da 5 voti in su.</p>
+</section>
+</div>
+<footer class="soft" id="foot" hidden><button class="link" id="reload">Aggiorna</button> &nbsp; <button class="link" id="forget">Scollega questo browser</button><div id="apple-sign-out-button"></div></footer>
+</div>
+<div id="tip" hidden></div>
+<script src="dati.js"></script>
+</body>
+</html>
